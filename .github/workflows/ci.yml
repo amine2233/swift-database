@@ -26,7 +26,9 @@ jobs:
       enable-coverage: false
       enable-title-check: true
 
-  # What the shared workflow cannot express: every Apple platform, and the sample app with its extensions.
+  # What the shared workflow cannot express: every Apple platform.
+  # The sample app (build-example) is not wired in here: it only exercises the Tuist/Xcode
+  # setup, not the library, and isn't worth the build time on every push/PR.
   apple-platforms:
     name: ${{ matrix.name }}
     runs-on: macos-26
@@ -42,8 +44,6 @@ jobs:
             task: test-ios
           - name: Build (iOS, tvOS, watchOS, visionOS, macOS)
             task: build-platforms
-          - name: Build sample app (iOS, macOS, tvOS)
-            task: build-example
     steps:
       - uses: actions/checkout@v4
       - uses: amine2233/ci-shared/actions/mise-run@1.1.1
