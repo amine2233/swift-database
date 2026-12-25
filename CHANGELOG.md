@@ -1,3 +1,12 @@
+# [1.0.1](https://github.com/amine2233/swift-database/compare/1.0.0...1.0.1) (2026-12-25)
+
+
+## Bug Fixes
+
+
+* run tests serially to stop a Core Data entity-name race ([ca05673](https://github.com/amine2233/swift-database/commit/ca05673c01ae95ed04c2e48f477ba9bc20d43497))
+
+
 # 1.0.0 (2026-11-16)
 
 
