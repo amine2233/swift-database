@@ -253,7 +253,7 @@ locally to reproduce a CI failure.
 | Workflow | Trigger | Runs |
 |---|---|---|
 | `ci.yml` (shared) | push / PR to `main` | `lint` and the PR title check (PRs only), `test` on macOS |
-| `ci.yml` (`apple-platforms`) | push / PR to `main` | `test-ios`, `build-platforms`, `build-example` |
+| `ci.yml` (`apple-platforms`) | push / PR to `main` | `test-ios`, `build-platforms` |
 | `release.yml` | push to `main` | `release`: semantic-release tag, GitHub release, `CHANGELOG.md` |
 | `pages.yml` | push to `main` | `build_documentations` → DocC on GitHub Pages |
 

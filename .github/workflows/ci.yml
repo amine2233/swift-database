@@ -17,13 +17,18 @@ jobs:
     with:
       # Swift 6.2 (Xcode 26) is the package minimum; older images ship Swift 6.1.
       macos-runner: macos-26
+      # ubuntu-latest moved to 26.04, whose minimal image is missing libxml2 for executor-cli;
+      # pin the title-check job to 24.04 until that's fixed upstream.
+      linux-runner: ubuntu-24.04
       # SwiftData only exists on Apple platforms.
       enable-linux: false
       enable-lint: true
       enable-coverage: false
       enable-title-check: true
 
-  # What the shared workflow cannot express: every Apple platform, and the sample app with its extensions.
+  # What the shared workflow cannot express: every Apple platform.
+  # The sample app (build-example) is not wired in here: it only exercises the Tuist/Xcode
+  # setup, not the library, and isn't worth the build time on every push/PR.
   apple-platforms:
     name: ${{ matrix.name }}
     runs-on: macos-26
@@ -39,8 +44,6 @@ jobs:
             task: test-ios
           - name: Build (iOS, tvOS, watchOS, visionOS, macOS)
             task: build-platforms
-          - name: Build sample app (iOS, macOS, tvOS)
-            task: build-example
     steps:
       - uses: actions/checkout@v4
       - uses: amine2233/ci-shared/actions/mise-run@1.1.1
