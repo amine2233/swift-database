@@ -17,3 +17,4 @@ Example/Derived/
 /public
 *.doccarchive
 app*.log
+*.profraw

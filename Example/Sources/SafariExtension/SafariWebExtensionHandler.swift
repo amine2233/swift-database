@@ -12,9 +12,15 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         let reply = Reply(context: context)
 
         Task {
-            let result = await Self.handle(request)
-            reply.send(result)
+            await Self.handleAndReply(request, reply)
         }
+    }
+
+    // Split out of `beginRequest`'s `Task {}` literal: that capture-and-await shape crashes the
+    // Swift 6.2 region-based isolation checker (https://github.com/swiftlang/swift/issues/84288).
+    private static func handleAndReply(_ request: SaveRequest?, _ reply: Reply) async {
+        let result = await handle(request)
+        reply.send(result)
     }
 
     private static func handle(_ request: SaveRequest?) async -> [String: Any] {
