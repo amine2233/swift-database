@@ -3,7 +3,9 @@ import Foundation
 import SwiftData
 import Testing
 
-@Suite("RepositoryDefault")
+// Serialized: aFailedWriteIsRolledBack() intermittently saw its own unsaved insert survive
+// modelContext.rollback() when run in parallel with the suite's other SwiftData contexts on CI.
+@Suite("RepositoryDefault", .serialized)
 struct RepositoryDefaultTests {
     let database: DatabaseDefault
     let repository: RepositoryDefault<NoteEntity>

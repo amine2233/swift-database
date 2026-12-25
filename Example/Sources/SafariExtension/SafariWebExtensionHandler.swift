@@ -12,7 +12,8 @@ final class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {
         let reply = Reply(context: context)
 
         Task {
-            reply.send(await Self.handle(request))
+            let result = await Self.handle(request)
+            reply.send(result)
         }
     }
 
