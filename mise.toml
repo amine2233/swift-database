@@ -14,7 +14,11 @@ run = "executor format ."
 
 [tasks.test]
 description = "Run package tests on macOS (SwiftData is Apple-only: there is no Linux run)."
-run = "Scripts/ci-annotate.sh swift test"
+# --no-parallel: several schema fixtures share the Core Data entity name "NoteEntity" with
+# different shapes (migration tests vs. the incompatible-store tests), and building their
+# ModelContainers concurrently races on Core Data's process-global, name-keyed model cache —
+# intermittently crashing with "Could not cast value of type 'Swift.String' to 'Swift.Int'".
+run = "Scripts/ci-annotate.sh swift test --no-parallel"
 
 [tasks.test-coverage]
 description = "Run tests with executor-generated coverage report (requires xcrun; macOS only)."
